@@ -1,5 +1,36 @@
 import ForecastChart from './ForecastChart';
 import { fmtPrice, fmtPct, fmtNum, tone, scoreTone } from '@/lib/format';
+import { buildSummary } from '@/lib/summary';
+
+function SummaryCard({ data }) {
+  const s = buildSummary(data);
+  const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+  return (
+    <section className="card span2 summary">
+      <div className="card-head"><h2>Resumen</h2><span className="muted small">generado con reglas a partir del análisis</span></div>
+      <p className="summary-head">
+        <span className={`pill ${scoreTone(data.score)}`}>{data.label}</span> {s.headline}
+      </p>
+      <div className="summary-cols">
+        <div>
+          <h3 className="up">A favor</h3>
+          {s.pros.length ? <ul>{s.pros.map((t) => <li key={t}>{cap(t)}.</li>)}</ul> : <p className="muted small">Ninguna señal claramente a favor.</p>}
+        </div>
+        <div>
+          <h3 className="down">En contra</h3>
+          {s.cons.length ? <ul>{s.cons.map((t) => <li key={t}>{cap(t)}.</li>)}</ul> : <p className="muted small">Ninguna señal claramente en contra.</p>}
+        </div>
+        <div>
+          <h3 className="warn">Ten en cuenta</h3>
+          <ul>
+            {s.notes.map((t) => <li key={t}>{cap(t)}</li>)}
+            <li>Niveles a vigilar: soporte {fmtPrice(s.levels.support, s.levels.currency)} y resistencia {fmtPrice(s.levels.resistance, s.levels.currency)} (20 días).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export function ScoreGauge({ score, label, compact = false }) {
   const left = ((score + 100) / 200) * 100;
@@ -55,6 +86,8 @@ export default function AnalysisPanel({ data, loading, error }) {
 
   return (
     <>
+      <SummaryCard data={data} />
+
       <section className="card">
         <div className="card-head">
           <h2>Señal técnica <span className="muted small">· diaria{loading ? ' · actualizando…' : ''}</span></h2>
