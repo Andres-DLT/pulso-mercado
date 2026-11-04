@@ -87,6 +87,26 @@ export default function Dashboard() {
     } catch {}
   }, 10_000, [pollSymbols]);
 
+  // Con la pestaña en segundo plano se pausan las consultas de arriba; las alertas activas se siguen
+  // revisando, más despacio y solo con sus símbolos, para avisar aunque estés en otra pestaña.
+  const alertSymbols = useMemo(
+    () => [...new Set(alerts.filter((a) => !a.triggered).map((a) => a.symbol))].sort().join(','),
+    [alerts]
+  );
+  useEffect(() => {
+    if (!alertSymbols) return;
+    const id = setInterval(async () => {
+      if (document.visibilityState !== 'hidden') return;
+      try {
+        const d = await getJson(`/api/quotes?symbols=${encodeURIComponent(alertSymbols)}`);
+        const map = {};
+        for (const x of d.quotes) if (x && !x.error && x.price != null) map[x.symbol] = x;
+        setQuotes((old) => ({ ...old, ...map }));
+      } catch {}
+    }, 30_000);
+    return () => clearInterval(id);
+  }, [alertSymbols]);
+
   // Gráfico.
   usePoll(async () => {
     try {

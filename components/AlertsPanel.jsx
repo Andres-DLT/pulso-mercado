@@ -78,8 +78,8 @@ export default function AlertsPanel({ symbol, price, currency, alerts, setAlerts
       </form>
       {sorted.length === 0 ? (
         <p className="muted small">
-          Sin alertas. Se comprueban cada 10 s mientras la app esté abierta
-          {push?.state === 'on' ? ' y cada pocos minutos en el servidor cuando está cerrada.' : ' y se guardan en este navegador.'}
+          Sin alertas. Se comprueban cada 10 s con la app en pantalla y cada 30 s si está en otra pestaña
+          {push?.state === 'on' ? '; con la app cerrada, cada pocos minutos en el servidor.' : '. Se guardan en este navegador.'}
         </p>
       ) : (
         <ul className="alert-list">
