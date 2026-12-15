@@ -5,11 +5,22 @@ export const dynamic = 'force-dynamic';
 
 async function body(req) {
   const text = await req.text();
-  if (text.length > 64_000) throw new Error('Petición demasiado grande');
-  return JSON.parse(text || '{}');
+  if (text.length > 64_000) throw Object.assign(new Error('Petición demasiado grande'), { status: 413 });
+  try {
+    return JSON.parse(text || '{}');
+  } catch {
+    throw Object.assign(new Error('JSON inválido'), { status: 400 });
+  }
 }
 
 // El navegador envía su suscripción push y sus alertas; recibe las que el servidor ya disparó.
+// Solo se devuelven al cliente los errores esperados; el resto se registra en el servidor.
+function failure(e) {
+  if (e?.status) return json({ error: e.message }, { status: e.status });
+  console.error('[push/sync]', e);
+  return json({ error: 'No se pudieron sincronizar los avisos' }, { status: 502 });
+}
+
 export async function POST(req) {
   if (!pushConfigured()) return json({ error: 'Avisos push no configurados' }, { status: 503 });
   try {
@@ -17,7 +28,7 @@ export async function POST(req) {
     if (!validSubscription(subscription)) return json({ error: 'Suscripción inválida' }, { status: 400 });
     return json({ fired: await syncSubscription(subscription, alerts) });
   } catch (e) {
-    return json({ error: e.message }, { status: 502 });
+    return failure(e);
   }
 }
 
@@ -29,6 +40,6 @@ export async function DELETE(req) {
     await removeSubscription(endpoint);
     return json({ ok: true });
   } catch (e) {
-    return json({ error: e.message }, { status: 502 });
+    return failure(e);
   }
 }

@@ -7,7 +7,7 @@ const C = {
   text: '#8b95a7',
   grid: 'rgba(139,149,167,0.08)',
   up: '#22c55e',
-  down: '#ef4444',
+  down: '#f87171',
   sma20: '#f5b942',
   sma50: '#60a5fa',
   bb: 'rgba(167,139,250,0.75)',

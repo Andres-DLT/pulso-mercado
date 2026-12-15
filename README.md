@@ -28,7 +28,17 @@ publicada en Vercel: https://pulso-mercado.vercel.app
 ```bash
 npm install
 npm run dev
+npm test   # indicadores, análisis, cartera, sentimiento y validación de suscripciones push
 ```
+
+El CI de GitHub Actions ejecuta las pruebas, el build y una auditoría de dependencias en cada push.
+
+## Seguridad
+
+- `/api/push/sync` solo acepta endpoints de los servicios push de los navegadores (Google, Mozilla, Apple, Microsoft),
+  así el servidor no puede usarse para hacer peticiones a URLs arbitrarias, y admite como máximo 5 000 suscripciones.
+- `/api/quotes` se cachea 15 s en la CDN de Vercel, así muchas visitas a la vez hacen una sola consulta al proveedor.
+- Cabeceras de seguridad (HSTS, `nosniff`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`) desde `next.config.mjs`.
 
 ## Despliegue (Vercel)
 
@@ -57,3 +67,7 @@ minutos se puede usar un servicio externo como cron-job.org.
   con licencia.
 - El tono de las noticias se estima con un léxico de palabras clave en inglés: es orientativo.
 - Las señales y pronósticos son modelos estadísticos y no constituyen asesoramiento financiero.
+
+## Licencia
+
+MIT © 2026 Andres De La Torre F. Consulta [LICENSE](LICENSE).

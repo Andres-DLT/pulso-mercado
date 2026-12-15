@@ -8,5 +8,6 @@ export async function GET(req) {
   const symbols = [...new Set(raw.split(',').map(parseSymbol).filter(Boolean))].slice(0, 40);
   if (!symbols.length) return json({ error: 'Parámetro symbols requerido' }, { status: 400 });
   const quotes = await mapLimit(symbols, 8, getQuote);
-  return json({ quotes, at: Date.now() });
+  // La CDN comparte cada respuesta 15 s: muchas visitas a la vez hacen una sola consulta al proveedor.
+  return json({ quotes, at: Date.now() }, { maxAge: 15 });
 }
