@@ -1,8 +1,17 @@
 # Pulso
 
-App web para seguir el mercado en vivo: cotizaciones en tiempo real, gráficos de velas, alertas de
+App web para seguir el mercado en vivo: cotizaciones con actualización periódica, gráficos de velas, alertas de
 precio, análisis técnico, un pronóstico estadístico y un ranking de activos. Hecha con Next.js 16 y
 publicada en Vercel: https://pulso-mercado.vercel.app
+
+## Prueba guiada
+
+Cambia de **AAPL** a **MSFT**. Confirma que la cabecera muestra Microsoft y revisa RSI y ATR. El primero resume el impulso relativo y el segundo mide amplitud en unidades de precio. Coteja el periodo y la hora antes de comparar valores. El intervalo de refresco no garantiza la actualidad del proveedor. Consulta los [cálculos](lib/) y las [pruebas](tests/).
+
+```mermaid
+flowchart LR
+  A["Yahoo Finance"] --> B["Rutas de Next.js"] --> C["Series de precios"] --> D["Indicadores"] --> E["Panel"]
+```
 
 ## Funciones
 
