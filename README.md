@@ -1,8 +1,14 @@
 # Pulso
 
+[Panel del portafolio](https://andres-dlt.github.io/?lang=es) · [Ver ficha de pulso-mercado](https://andres-dlt.github.io/?lang=es&q=pulso-mercado)
+
 App web para seguir el mercado en vivo: cotizaciones con actualización periódica, gráficos de velas, alertas de
 precio, análisis técnico, un pronóstico estadístico y un ranking de activos. Hecha con Next.js 16 y
 publicada en Vercel: https://pulso-mercado.vercel.app
+
+## Guía del código
+
+Para investigar una gráfica, revisa los datos de [`lib/market.js`](lib/market.js) antes de cambiar los cálculos de [`lib/indicators.js`](lib/indicators.js). Compara el mismo activo e intervalo y añade una serie de prueba en [`tests/`](tests/) si modificas un indicador.
 
 ## Prueba guiada
 
