@@ -99,7 +99,7 @@ export default function AnalysisPanel({ data, loading, error }) {
       <section className="card">
         <div className="card-head"><h2>Pronóstico estadístico</h2><span className="muted small">intervalo del 90%</span></div>
         <ForecastChart history={data.history} path={f.path} currency={cur} />
-        <div className="tbl-wrap">
+        <div className="tbl-wrap" tabIndex={0}>
         <table className="tbl">
           <thead><tr><th>Horizonte</th><th>Precio esperado</th><th>Rango probable</th><th>Prob. de subida</th></tr></thead>
           <tbody>
