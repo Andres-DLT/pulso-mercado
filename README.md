@@ -1,6 +1,6 @@
 # Pulso
 
-**[Explorar el mercado](https://pulso-mercado.vercel.app)** · [Ficha en el portafolio](https://andres-dlt.github.io/?lang=es&q=pulso-mercado)
+**[Explorar el mercado](https://pulso-mercado.vercel.app)** · [Ficha en el portafolio](https://andres-dlt.github.io/?lang=es&q=pulso-mercado) · [English guide](README.en.md)
 
 Elige un activo y cambia el intervalo de la gráfica. Una media móvil resume una ventana de cotizaciones para suavizar las oscilaciones. Al compararla con el precio puedes observar tanto la reducción del ruido como el retraso que introduce.
 
