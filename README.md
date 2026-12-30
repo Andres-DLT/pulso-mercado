@@ -2,6 +2,8 @@
 
 [Panel del portafolio](https://andres-dlt.github.io/?lang=es) · [Ver ficha de pulso-mercado](https://andres-dlt.github.io/?lang=es&q=pulso-mercado)
 
+[Código](#guía-del-código) · [Inicio local](#desarrollo) · [Seguridad](#seguridad) · [Limitaciones](#limitaciones)
+
 App web para seguir el mercado en vivo: cotizaciones con actualización periódica, gráficos de velas, alertas de
 precio, análisis técnico, un pronóstico estadístico y un ranking de activos. Hecha con Next.js 16 y
 publicada en Vercel: https://pulso-mercado.vercel.app
@@ -9,6 +11,10 @@ publicada en Vercel: https://pulso-mercado.vercel.app
 ## Guía del código
 
 Para investigar una gráfica, revisa los datos de [`lib/market.js`](lib/market.js) antes de cambiar los cálculos de [`lib/indicators.js`](lib/indicators.js). Compara el mismo activo e intervalo y añade una serie de prueba en [`tests/`](tests/) si modificas un indicador.
+
+### Comprobación práctica
+
+Si el gráfico queda vacío, distingue una respuesta sin cotizaciones de una serie demasiado corta para el indicador elegido. Amplía el intervalo y compara los datos de entrada. Las pruebas de cálculo se ejecutan con `npm test` sin activar las notificaciones.
 
 ## Prueba guiada
 
@@ -40,13 +46,16 @@ flowchart LR
 
 ## Desarrollo
 
+Usa Node.js 22.x. Instala las dependencias y ejecuta las pruebas antes de iniciar el servidor.
+
 ```bash
-npm install
-npm run dev
+npm ci
 npm test   # indicadores, análisis, cartera, sentimiento y validación de suscripciones push
 ```
 
 El CI de GitHub Actions ejecuta las pruebas, el build y una auditoría de dependencias en cada push.
+
+Ejecuta `npm run dev` y abre [la aplicación local](http://localhost:3000).
 
 ## Seguridad
 
